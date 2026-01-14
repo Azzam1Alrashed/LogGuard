@@ -4,7 +4,7 @@ import sys
 from collections import Counter
 from datetime import datetime
 
-# الأنماط والقواعد
+
 LOG_CONFIG = {
     'apache': {
         'pattern': r'(?P<ip>\d+\.\d+\.\d+\.\d+).*"(POST|GET).*" 401',
@@ -24,7 +24,6 @@ def analyze_logs(file_path, log_type):
     failed_attempts = []
 
     try:
-        # هنا تم إضافة encoding='utf-8' لحل مشكلتك
         with open(file_path, 'r', encoding='utf-8') as file:
             for line in file:
                 match = re.search(config['pattern'], line)
@@ -61,4 +60,5 @@ def main():
     generate_report(threats, log_type)
 
 if __name__ == "__main__":
+
     main()
